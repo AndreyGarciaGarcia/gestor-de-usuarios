@@ -67,3 +67,11 @@ http://localhost:3000
   "email": "ana@correo.com"
 }
 ```
+
+## Despliegue
+
+El repo incluye `render.yaml` para desplegarlo en Render.
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/AndreyGarciaGarcia/gestor-de-usuarios)
+
+> Nota: en el plan gratuito de Render, SQLite se reinicia si el servicio se redeploya o entra en suspensión. Para una demo persistente haría falta disco persistente o una base de datos externa.
