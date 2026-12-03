@@ -1,68 +1,69 @@
-
 # Gestor de usuarios
 
-Aplicación web de gestión de usuarios desarrollada con HTML, CSS y JavaScript. Permite consultar, buscar, añadir, editar y eliminar usuarios mediante una interfaz intuitiva, con persistencia de datos en el navegador.
+Aplicacion full-stack para gestionar usuarios con Node.js, Express, SQLite y un frontend en HTML, CSS y JavaScript.
 
-## Características
+## Funcionalidades
 
-- Obtener usuarios desde una API REST.
-- Mostrar usuarios en una interfaz dinámica.
-- Buscar usuarios por nombre.
-- Añadir nuevos usuarios.
-- Editar usuarios existentes.
-- Eliminar usuarios.
-- Guardar los datos en LocalStorage.
-- Arquitectura modular con ES Modules.
-- Diseño responsive adaptable a diferentes dispositivos.
+- Listar usuarios
+- Crear usuarios
+- Editar usuarios
+- Eliminar usuarios
+- Buscar por nombre o email
+- Persistencia en SQLite
 
-## Tecnologías
+## Tecnologias
 
-- HTML5
-- CSS3
-- JavaScript (ES6+)
-- Fetch API
-- LocalStorage
-- Git y GitHub
+- **Backend:** Node.js, Express
+- **Base de datos:** SQLite
+- **Frontend:** HTML, CSS, JavaScript vanilla
 
-## API utilizada
-
-Los usuarios iniciales se obtienen de JSONPlaceholder:
-
-https://jsonplaceholder.typicode.com/users
-
-## Estructura del proyecto
+## Estructura
 
 ```text
-gestor-de-usuarios/
-│
-├── index.html
-├── style.css
-│
-└── src/
-    ├── app.js
-    ├── api.js
-    ├── storage.js
-    └── usuarios.js
+gestor-usuarios/
+├── config/         # Conexion a la base de datos
+├── controllers/    # Logica de endpoints
+├── models/         # Consultas SQL
+├── routes/         # Rutas de la API
+├── public/         # Frontend
+├── app.js          # Configuracion de Express
+├── server.js       # Entrada del servidor
+└── package.json
 ```
 
-## Instalación y ejecución
+## Instalacion
 
-1. Clonar el repositorio:
+```bash
+npm install
+```
 
-   ```bash
-   git clone https://github.com/TU-USUARIO/gestor-de-usuarios.git
-   ```
+## Ejecucion
 
-2. Abrir la carpeta del proyecto en tu editor.
+```bash
+npm start
+```
 
-3. Ejecutar el proyecto mediante un servidor local, por ejemplo, Live Server o XAMPP.
+Abrir en el navegador:
 
-> Se recomienda utilizar un servidor local para que los módulos JavaScript funcionen correctamente.
+```text
+http://localhost:3000
+```
 
-## Aprendizajes
+## API
 
-Este proyecto permite practicar manipulación del DOM, eventos, programación asíncrona, consumo de APIs, gestión de arrays y objetos, almacenamiento local y organización del código mediante módulos.
+| Metodo | Ruta | Descripcion |
+|--------|------|-------------|
+| GET | `/api/usuarios` | Obtener todos los usuarios |
+| GET | `/api/usuarios/:id` | Obtener usuario por ID |
+| POST | `/api/usuarios` | Crear usuario |
+| PUT | `/api/usuarios/:id` | Actualizar usuario |
+| DELETE | `/api/usuarios/:id` | Eliminar usuario |
 
-## Autor
+### Ejemplo POST/PUT
 
-Desarrollado como proyecto de portfolio para practicar y demostrar conocimientos de desarrollo web frontend.
+```json
+{
+  "nombre": "Ana Garcia",
+  "email": "ana@correo.com"
+}
+```

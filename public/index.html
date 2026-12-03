@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de usuarios</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">GU</div>
+        <div>
+          <p class="brand-name">Gestor de usuarios</p>
+          <p class="brand-sub">Panel de administracion</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <p class="nav-label">Menu</p>
+        <a href="#resumen" class="nav-link active">Resumen</a>
+        <a href="#usuarios" class="nav-link">Usuarios</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p class="sidebar-footer-title">API local</p>
+        <p class="sidebar-footer-text">Conectado a Express + SQLite</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar" id="resumen">
+        <div>
+          <p class="eyebrow">Administracion</p>
+          <h1>Usuarios</h1>
+          <p class="subtitle">Crea, edita y gestiona los usuarios del sistema.</p>
+        </div>
+        <div class="status-pill"><span class="status-dot"></span>Servidor activo</div>
+      </header>
+
+      <section class="stats">
+        <article class="stat-card">
+          <p class="stat-label">Total usuarios</p>
+          <p class="stat-value" id="total-usuarios">0</p>
+          <p class="stat-hint">Registrados en la base de datos</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Resultados</p>
+          <p class="stat-value" id="resultados-busqueda">0</p>
+          <p class="stat-hint">Visibles con el filtro actual</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Estado</p>
+          <p class="stat-value stat-value-small">CRUD</p>
+          <p class="stat-hint">Crear, leer, actualizar y eliminar</p>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 id="form-titulo">Nuevo usuario</h2>
+            <p class="panel-description">Completa los datos para guardar un usuario.</p>
+          </div>
+        </div>
+
+        <form id="formulario-usuario" class="form" novalidate>
+          <div class="field">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej: Ana Garcia" autocomplete="off" required>
+          </div>
+          <div class="field">
+            <label for="email">Correo electronico</label>
+            <input type="email" id="email" name="email" placeholder="Ej: ana@correo.com" autocomplete="off" required>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="btn-submit">Guardar usuario</button>
+            <button type="button" class="btn btn-ghost" id="btn-cancelar" hidden>Cancelar</button>
+          </div>
+        </form>
+
+        <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel" id="usuarios">
+        <div class="panel-header panel-header-row">
+          <div>
+            <h2>Listado de usuarios</h2>
+            <p class="panel-description">Busca, edita o elimina usuarios.</p>
+          </div>
+          <div class="search-wrap">
+            <label for="buscador" class="sr-only">Buscar usuario</label>
+            <input type="search" id="buscador" class="search-input" placeholder="Buscar por nombre o email...">
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th class="col-acciones">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
